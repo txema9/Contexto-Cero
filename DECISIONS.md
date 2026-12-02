@@ -1,0 +1,31 @@
+# Registro de decisiones
+
+## D-001 — Alcance inicial
+
+- **Estado:** aceptada.
+- **Decisión:** construir una aplicación local para preguntar sobre notas Markdown, mostrar fuentes y abstenerse si no hay evidencia suficiente.
+- **Motivo:** alcance acotado y útil para aprender recuperación aumentada por generación.
+
+## D-002 — Python 3.12
+
+- **Estado:** aceptada para el equipo actual.
+- **Decisión:** usar Python 3.12, ya instalado en el equipo.
+- **Motivo:** base disponible y compatible con el proyecto.
+
+## D-003 — Modelos locales
+
+- **Estado:** elegidos para validar.
+- **Decisión:** Ollama con `qwen3.5:4b-q4_K_M` para responder y `qwen3-embedding:0.6b` para embeddings.
+- **Motivo:** tamaños iniciales apropiados para probar en la RTX 3070 de 8 GB; ambos respondieron a peticiones locales y se ejecutaron en GPU.
+- **Pendiente:** medir calidad y uso sostenido dentro de la aplicación.
+
+## D-004 — Historial Git por hitos
+
+- **Estado:** aceptada.
+- **Decisión:** registrar bloques funcionales cuando se implementen y verifiquen. No inventar fechas ni dividir retrospectivamente un resultado.
+- **Contexto:** la implementación inicial se preservó en la rama local `mvp-reference-local`; la nueva rama `main` comienza desde el scaffold.
+
+## D-005 — Licencia del código
+
+- **Estado:** pendiente.
+- **Decisión:** no asignar una licencia hasta que el propietario decida cómo permitir la reutilización del proyecto.

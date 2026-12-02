@@ -1,0 +1,11 @@
+[project]
+name = "contexto-cero"
+version = "0.1.0"
+description = "Consulta local de apuntes Markdown con modelos y recuperación semántica."
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

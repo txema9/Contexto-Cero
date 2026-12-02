@@ -1,0 +1,27 @@
+# Desarrollo
+
+## Situación actual
+
+`main` empieza con un scaffold. El MVP que se preparó antes se conserva en la rama local `mvp-reference-local` como referencia; no se ha subido a la nueva historia de GitHub.
+
+El equipo y Ollama se comprobaron el 2026-12-02: Windows, Python 3.12.10, Ollama 0.40.19, 32 GB de RAM y NVIDIA RTX 3070 con 8 GB de VRAM (según las capturas del propietario). Los modelos Qwen elegidos respondieron desde terminal y Ollama los ejecutó en GPU. La aplicación de esta rama aún no está implementada.
+
+## Hitos
+
+1. **Completado:** scaffold, brief y decisiones iniciales.
+2. **Siguiente:** lector de Markdown con exclusiones y errores legibles.
+3. Fragmentación que conserve encabezados y líneas de origen.
+4. Índice SQLite y búsqueda semántica.
+5. Integración de Ollama, abstención y fuentes verificables.
+6. Interfaz local, documentación final y evaluación de la demo.
+
+Cada hito se añadirá y verificará antes de registrarlo en un commit. No se inventarán fechas ni se dividirá trabajo retrospectivamente.
+
+## Convenciones
+
+- Mantener módulos pequeños y comprensibles; no añadir frameworks RAG sin una necesidad medida.
+- No escribir contenido de documentos en logs.
+- Mantener modelos, rutas y endpoint configurables, sin secretos.
+- Usar datos ficticios en la demo. Ignorar entorno virtual, modelos, cachés, secretos e índices locales en Git.
+- Actualizar `DECISIONS.md` cuando cambien decisiones técnicas.
+- Declarar la asistencia de IA y revisar el código antes de presentarlo.

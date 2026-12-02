@@ -1,0 +1,17 @@
+# Entorno y artefactos de Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Datos locales de la colección e índice regenerable
+data/
+*.sqlite3
+*.db
+.contextoceroignore
+.env
+.env.*
