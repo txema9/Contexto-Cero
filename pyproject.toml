@@ -1,9 +1,19 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "contexto-cero"
 version = "0.1.0"
 description = "Consulta local de apuntes Markdown con modelos y recuperación semántica."
 requires-python = ">=3.12,<3.13"
 dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -4,7 +4,7 @@ Proyecto Python para consultar una colección personal de apuntes Markdown con r
 
 ## Estado
 
-El repositorio empieza con la estructura base. La aplicación todavía no está implementada en esta rama. Se desarrollará por partes verificables, registrando cada hito real en Git.
+El repositorio empieza con la estructura base y el primer módulo de ingesta Markdown. La aplicación aún no está completa. Se desarrolla por partes verificables, registrando cada hito real en Git.
 
 ## Entorno previsto
 

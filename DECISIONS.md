@@ -29,3 +29,9 @@
 
 - **Estado:** pendiente.
 - **Decisión:** no asignar una licencia hasta que el propietario decida cómo permitir la reutilización del proyecto.
+
+## D-006 — Lectura de Markdown
+
+- **Estado:** elegida para el primer módulo.
+- **Decisión:** admitir `.md` y `.markdown` en UTF-8, omitir nombres/rutas ocultas y enlaces simbólicos, y aceptar exclusiones sencillas en `.contextoceroignore`.
+- **Motivo:** limitar la ingesta a archivos de texto que se puedan inspeccionar y recorrer de forma predecible.
