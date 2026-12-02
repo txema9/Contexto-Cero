@@ -10,8 +10,8 @@ El equipo y Ollama se comprobaron el 2026-12-02: Windows, Python 3.12.10, Ollama
 
 1. **Completado:** scaffold, brief y decisiones iniciales.
 2. **Completado:** lector de Markdown con exclusiones y errores legibles. Se partió del prototipo local archivado y se volvió a verificar en esta rama: 3 pruebas aprobadas.
-3. **Siguiente:** fragmentación que conserve encabezados y líneas de origen.
-4. Índice SQLite y búsqueda semántica.
+3. **Completado:** fragmentación con encabezados, tamaño límite y líneas de origen aproximadas. El bloque se adaptó desde el prototipo local y se verificó aquí: 7 pruebas aprobadas en total.
+4. **Siguiente:** índice SQLite y búsqueda semántica.
 5. Integración de Ollama, abstención y fuentes verificables.
 6. Interfaz local, documentación final y evaluación de la demo.
 

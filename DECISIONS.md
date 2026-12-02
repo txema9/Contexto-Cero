@@ -35,3 +35,9 @@
 - **Estado:** elegida para el primer módulo.
 - **Decisión:** admitir `.md` y `.markdown` en UTF-8, omitir nombres/rutas ocultas y enlaces simbólicos, y aceptar exclusiones sencillas en `.contextoceroignore`.
 - **Motivo:** limitar la ingesta a archivos de texto que se puedan inspeccionar y recorrer de forma predecible.
+
+## D-007 — Fragmentación
+
+- **Estado:** aceptada como base inicial.
+- **Decisión:** limitar los fragmentos a 900 caracteres con 120 de solapamiento, preferir finales de párrafo o palabra, y conservar encabezado y línea inicial aproximada.
+- **Motivo:** los pasajes recuperados siguen siendo manejables y pueden volver al documento de origen; las cifras se revisarán con una evaluación de recuperación.
