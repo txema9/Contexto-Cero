@@ -41,3 +41,10 @@
 - **Estado:** aceptada como base inicial.
 - **Decisión:** limitar los fragmentos a 900 caracteres con 120 de solapamiento, preferir finales de párrafo o palabra, y conservar encabezado y línea inicial aproximada.
 - **Motivo:** los pasajes recuperados siguen siendo manejables y pueden volver al documento de origen; las cifras se revisarán con una evaluación de recuperación.
+
+## D-008 — Persistencia y recuperación
+
+- **Estado:** aceptada para colecciones personales pequeñas.
+- **Decisión:** guardar documentos, chunks, vectores JSON y configuración en SQLite; calcular la similitud coseno en Python.
+- **Motivo:** no requiere una base vectorial adicional y permite reemplazar un documento en una transacción.
+- **Parámetros iniciales:** devolver hasta cuatro resultados con puntuación coseno mínima de 0.25. Se calibrarán con preguntas de evaluación antes de considerarlos definitivos.

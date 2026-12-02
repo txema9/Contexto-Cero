@@ -4,7 +4,7 @@ Proyecto Python para consultar una colección personal de apuntes Markdown con r
 
 ## Estado
 
-El proyecto ya lee Markdown y lo divide en fragmentos con encabezados y líneas de origen. La aplicación aún no está completa; los hitos se incorporan y verifican por partes.
+El proyecto lee Markdown, conserva encabezados y líneas de origen, guarda embeddings y metadatos en SQLite y recupera fragmentos por similitud coseno. La conexión con Ollama y la interfaz aún están pendientes.
 
 ## Entorno previsto
 
