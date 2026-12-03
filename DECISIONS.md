@@ -48,3 +48,10 @@
 - **Decisión:** guardar documentos, chunks, vectores JSON y configuración en SQLite; calcular la similitud coseno en Python.
 - **Motivo:** no requiere una base vectorial adicional y permite reemplazar un documento en una transacción.
 - **Parámetros iniciales:** devolver hasta cuatro resultados con puntuación coseno mínima de 0.25. Se calibrarán con preguntas de evaluación antes de considerarlos definitivos.
+
+## D-009 — Cliente de Ollama
+
+- **Estado:** aceptada.
+- **Decisión:** usar el cliente oficial `ollama==0.6.4` con el servicio local en `127.0.0.1:11434`; rechazar hosts que no sean loopback.
+- **Operaciones:** embeddings por lotes y chat no transmitido en streaming; contexto de chat inicial de 4096 tokens.
+- **Motivo:** separar la API de modelos del resto de la lógica y mantener los documentos en el equipo.

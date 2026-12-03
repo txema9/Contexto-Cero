@@ -4,7 +4,7 @@ Proyecto Python para consultar una colección personal de apuntes Markdown con r
 
 ## Estado
 
-El proyecto lee Markdown, conserva encabezados y líneas de origen, guarda embeddings y metadatos en SQLite y recupera fragmentos por similitud coseno. La conexión con Ollama y la interfaz aún están pendientes.
+El proyecto lee Markdown, conserva encabezados y líneas de origen, guarda embeddings y metadatos en SQLite, recupera fragmentos por similitud coseno y admite embeddings y chat con Ollama local. La coordinación completa del flujo y la interfaz aún están pendientes.
 
 ## Entorno previsto
 
