@@ -4,13 +4,15 @@ Proyecto Python para consultar una colección personal de apuntes Markdown con r
 
 ## Estado
 
-El proyecto lee Markdown, conserva encabezados y líneas de origen, guarda embeddings y metadatos en SQLite, recupera fragmentos por similitud coseno y admite embeddings y chat con Ollama local. La coordinación completa del flujo y la interfaz aún están pendientes.
+El servicio lee Markdown, conserva encabezados y líneas de origen, crea un índice SQLite incremental, recupera fragmentos por similitud coseno y usa Ollama local para embeddings y chat. Muestra las fuentes recuperadas y se abstiene cuando no hay evidencia suficiente. La interfaz todavía está pendiente.
 
 ## Entorno previsto
 
 - Windows y Python 3.12.
 - Ollama local; modelos ligeros de respuesta y embeddings seleccionados para la RTX 3070 de 8 GB.
 - La interfaz y las dependencias se incorporarán conforme avance la implementación.
+
+La colección ficticia de `examples/demo-notes` sirve para comprobar el flujo sin indexar apuntes personales.
 
 ## Privacidad y asistencia
 

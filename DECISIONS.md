@@ -55,3 +55,10 @@
 - **Decisión:** usar el cliente oficial `ollama==0.6.4` con el servicio local en `127.0.0.1:11434`; rechazar hosts que no sean loopback.
 - **Operaciones:** embeddings por lotes y chat no transmitido en streaming; contexto de chat inicial de 4096 tokens.
 - **Motivo:** separar la API de modelos del resto de la lógica y mantener los documentos en el equipo.
+
+## D-010 — Coordinación RAG
+
+- **Estado:** aceptada.
+- **Decisión:** calcular SHA-256 por documento para evitar embeddings repetidos; precomputar embeddings antes de invalidar el índice si cambia la configuración; preservar documentos que no se puedan leer.
+- **Recuperación:** si ningún resultado supera el umbral inicial, no llamar al modelo de chat y devolver una abstención.
+- **Motivo:** reducir trabajo repetido y evitar generar respuestas sin evidencia recuperada.
