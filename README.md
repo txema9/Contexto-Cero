@@ -36,6 +36,14 @@ Las pruebas usan proveedores simulados, por lo que no requieren tener Ollama en 
 .\.venv\Scripts\python.exe -m pytest
 ```
 
+Para medir la recuperación semántica con las preguntas de evaluación ficticias, inicia Ollama y ejecuta:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\evaluate_retrieval.py
+```
+
+La evaluación utiliza los modelos locales y no llama al modelo de chat. Informa `Recall@4` sobre preguntas con secciones esperadas y la exactitud de abstención para preguntas fuera de tema.
+
 ## Privacidad y asistencia
 
 El diseño previsto mantiene documentos e índice en el equipo y llama solo a Ollama local. La respuesta del modelo requerirá revisión de sus fuentes.
@@ -48,3 +56,5 @@ Este proyecto se está preparando con asistencia de IA. La implementación se in
 - [Especificación](SPEC.md)
 - [Decisiones](DECISIONS.md)
 - [Seguimiento del desarrollo](DEVELOPMENT.md)
+- [Manual técnico](docs/TECHNICAL_MANUAL.md)
+- [Guía de estudio](docs/STUDY_GUIDE.md)

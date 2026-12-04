@@ -4,7 +4,7 @@
 
 `main` empieza con un scaffold. El MVP que se preparó antes se conserva en la rama local `mvp-reference-local` como referencia; no se ha subido a la nueva historia de GitHub.
 
-El equipo y Ollama se comprobaron el 2026-12-02: Windows, Python 3.12.10, Ollama 0.40.19, 32 GB de RAM y NVIDIA RTX 3070 con 8 GB de VRAM (según las capturas del propietario). Los modelos Qwen elegidos respondieron desde terminal y Ollama los ejecutó en GPU. La aplicación de esta rama aún no está implementada.
+El equipo y Ollama se comprobaron el 2026-12-02: Windows, Python 3.12.10, Ollama 0.40.19, 32 GB de RAM y NVIDIA RTX 3070 con 8 GB de VRAM (según las capturas del propietario). Los modelos Qwen elegidos respondieron desde terminal y Ollama los ejecutó en GPU. La implementación actual de `main` está descrita en los hitos siguientes.
 
 ## Hitos
 
@@ -15,7 +15,7 @@ El equipo y Ollama se comprobaron el 2026-12-02: Windows, Python 3.12.10, Ollama
 5. **Completado en el proveedor:** adaptador local Ollama para embeddings y chat, con errores normalizados y host limitado a loopback. 20 pruebas pasan; la prueba real devolvió embeddings de 1024 dimensiones y una respuesta en español citando `[S1]`. El proveedor parte del prototipo local preservado y volvió a verificarse en esta rama.
 6. **Completado:** servicio con indexación incremental por SHA-256, búsqueda semántica, fuentes y abstención. 26 pruebas pasan. La prueba local con la demo indexó un documento en tres fragmentos; respondió una pregunta pertinente con fuentes y se abstuvo ante una pregunta fuera de la colección.
 7. **Completado:** interfaz Streamlit para configurar colección/modelos, actualizar índice y consultar fuentes. El servidor escucha en loopback y la telemetría está desactivada. AppTest ejecuta la pantalla sin iniciar Ollama; 27 pruebas pasan en total.
-8. **Siguiente:** manual técnico y guía de estudio definitivos, evaluación ampliada y verificación desde un entorno limpio.
+8. **Completado:** manual técnico, guía de estudio, evaluación de recuperación e instalación limpia. La demo indexó 3 documentos y 11 fragmentos; Recall@4 fue 7/7 (100 %) y la abstención fuera de tema 1/1 (100 %). Son solo ocho preguntas sobre datos ficticios, no una calibración general del umbral. La instalación editable en un venv temporal pasó las 27 pruebas y `pip check`; compilación del código también correcta.
 
 Cada hito se añadirá y verificará antes de registrarlo en un commit. No se inventarán fechas ni se dividirá trabajo retrospectivamente.
 

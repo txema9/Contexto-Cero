@@ -67,6 +67,12 @@ def test_answer_uses_retrieval_and_abstains_without_sources_or_index(tmp_path: P
     service = ContextoCeroService(notes, tmp_path / "data" / "index.sqlite3", provider)  # type: ignore[arg-type]
     service.refresh_index()
 
+    retrieved = service.retrieve("¿Qué describe una interfaz?")
+    assert retrieved[0].chunk.heading == "Interfaces"
+    assert provider.answer_calls == []
+    assert service.retrieve("¿Quién descubrió Marte?") == ()
+    assert provider.answer_calls == []
+
     supported = service.answer("¿Qué describe una interfaz?")
     assert not supported.abstained
     assert supported.sources[0].chunk.relative_path == "interfaces.md"

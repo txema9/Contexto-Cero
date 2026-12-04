@@ -127,9 +127,29 @@ class ContextoCeroService:
 
         if not self.index.all_chunks():
             return AnswerResult(_EMPTY_INDEX, (), True)
-        if self.index.embedding_configuration() != self._embedding_configuration():
-            raise ValueError("Cambió el modelo de embeddings o el tamaño de fragmento. Actualiza el índice antes de preguntar.")
+        sources = self._retrieve(clean_question)
+        if not sources:
+            return AnswerResult(_NO_EVIDENCE, (), True)
 
+        answer = self.provider.answer(clean_question, sources).strip()
+        return AnswerResult(answer or _NO_EVIDENCE, sources, not bool(answer))
+
+    def retrieve(self, question: str) -> tuple[SearchResult, ...]:
+        """Devuelve las fuentes sin llamar al modelo de generación; útil para evaluar la búsqueda."""
+
+        clean_question = question.strip()
+        if not clean_question:
+            raise ValueError("Escribe una pregunta antes de buscar.")
+        if not self.index.all_chunks():
+            return ()
+        return self._retrieve(clean_question)
+
+    def _retrieve(self, clean_question: str) -> tuple[SearchResult, ...]:
+        if self.index.embedding_configuration() != self._embedding_configuration():
+            raise ValueError(
+                "Cambió el modelo de embeddings o el tamaño de fragmento. "
+                "Actualiza el índice antes de preguntar."
+            )
         query_text = (
             "Instruct: Given a question, retrieve relevant passages from the user's Markdown notes.\n"
             f"Query: {clean_question}"
@@ -138,17 +158,12 @@ class ContextoCeroService:
         if len(query_vectors) != 1:
             raise ValueError("El modelo no devolvió un embedding para la pregunta.")
 
-        sources = search_similar(
+        return search_similar(
             self.index,
             query_vectors[0],
             limit=self.top_k,
             minimum_score=self.minimum_score,
         )
-        if not sources:
-            return AnswerResult(_NO_EVIDENCE, (), True)
-
-        answer = self.provider.answer(clean_question, sources).strip()
-        return AnswerResult(answer or _NO_EVIDENCE, sources, not bool(answer))
 
     def _embedding_configuration(self) -> str:
         return f"{self.provider.embedding_model}|chunk_size={self.chunk_size}|overlap={self.overlap}"

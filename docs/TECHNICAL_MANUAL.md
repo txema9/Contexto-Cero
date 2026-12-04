@@ -1,0 +1,67 @@
+# Manual técnico
+
+## Arquitectura
+
+La aplicación es un RAG local para una colección elegida de Markdown. `app.py` presenta la interfaz Streamlit; `src/contexto_cero/markdown.py` descubre y lee `.md` y `.markdown`; `chunking.py` divide texto conservando encabezados y líneas aproximadas; `provider.py` comunica el servicio con Ollama; `index.py` persiste documentos, fragmentos, vectores y configuración en SQLite; `retrieval.py` calcula similitud coseno; y `service.py` coordina actualización, recuperación, generación y abstención.
+
+## Flujo de datos
+
+1. Al actualizar, el lector recorre la colección y aplica `.contextoceroignore`.
+2. El servicio calcula SHA-256 del contenido y omite documentos sin cambios cuando la configuración de embeddings sigue igual.
+3. Los documentos nuevos o modificados se fragmentan con un máximo inicial de 900 caracteres y 120 de solapamiento. El encabezado se añade al texto usado para generar el embedding.
+4. Ollama crea los embeddings localmente. SQLite guarda texto, metadatos de fuente y vectores serializados como JSON. Los vectores no se registran en logs.
+5. Para una pregunta, se crea su embedding, se comparan los fragmentos por coseno y se conservan hasta cuatro con puntuación mínima inicial de 0,25.
+6. Si no queda ninguna fuente, se devuelve una abstención y no se llama al modelo de generación. Si hay fuentes, el chat local recibe la pregunta y esos fragmentos; la UI presenta la respuesta separada de las fuentes.
+
+Los valores de fragmentación y recuperación son parámetros iniciales. La evaluación incluida es pequeña y ficticia, así que no representa la calidad en apuntes reales.
+
+## Configuración y ejecución (Windows)
+
+Requisitos: Windows, Python 3.12 y Ollama instalado. Los tags de modelo configurados por defecto son `qwen3-embedding:0.6b` y `qwen3.5:4b-q4_K_M`; se descargan una sola vez en Ollama después de comprobar espacio disponible.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+ollama pull qwen3-embedding:0.6b
+ollama pull qwen3.5:4b-q4_K_M
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+La interfaz escucha en `http://127.0.0.1:8501`; Ollama se configura en `http://127.0.0.1:11434`. El archivo `.streamlit/config.toml` desactiva telemetría y fija la dirección local. La carpeta de notas y la base SQLite se pueden configurar desde la barra lateral. La ruta predeterminada del índice es `data/index.sqlite3`.
+
+## Comprobaciones
+
+Las pruebas normales usan proveedores simulados:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest
+```
+
+La evaluación de recuperación construye un índice temporal, consulta solo embeddings y no ejecuta generación:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\evaluate_retrieval.py
+```
+
+Usa Ollama y la colección ficticia `examples/demo-notes`; calcula Recall@4 para preguntas con encabezado esperado y exactitud de abstención para una pregunta fuera de tema. Los resultados se imprimen en terminal, no se escriben en un archivo.
+
+## Privacidad, seguridad y límites
+
+- No se configura ningún proveedor remoto; el proveedor rechaza hosts que no sean loopback.
+- Las notas y el índice permanecen en el equipo. El contenido de documentos no se vuelca en logs.
+- Los documentos indexados son datos no confiables. El prompt de generación pide ignorar instrucciones incluidas en ellos, pero esto no garantiza inmunidad frente a prompt injection.
+- Las fuentes permiten revisar de dónde pudo salir una respuesta; no certifican que sea correcta ni que cada afirmación esté respaldada.
+- `.venv`, modelos, cachés e índices locales están excluidos de Git. Los modelos residen bajo la gestión local de Ollama y no forman parte del repo.
+
+## Módulos
+
+| Ruta | Responsabilidad |
+| --- | --- |
+| `app.py` | Interfaz Streamlit local |
+| `src/contexto_cero/markdown.py` | Descubrimiento, exclusiones y lectura UTF-8 |
+| `src/contexto_cero/chunking.py` | Fragmentos y referencias de origen |
+| `src/contexto_cero/provider.py` | Cliente Ollama local y errores del proveedor |
+| `src/contexto_cero/index.py` | Persistencia SQLite y configuración del índice |
+| `src/contexto_cero/retrieval.py` | Ranking por similitud coseno |
+| `src/contexto_cero/service.py` | Actualización incremental, abstención y coordinación RAG |
+| `scripts/evaluate_retrieval.py` | Métricas pequeñas y repetibles de recuperación |

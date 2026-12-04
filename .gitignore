@@ -7,6 +7,12 @@ build/
 dist/
 .pytest_cache/
 .ruff_cache/
+.cache/
+models/
+.ollama/
+*.gguf
+*.safetensors
+*.onnx
 
 # Datos locales de la colección e índice regenerable
 data/

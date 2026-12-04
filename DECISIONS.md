@@ -68,3 +68,9 @@
 - **Estado:** aceptada.
 - **Decisión:** usar `streamlit==1.68.0`, enlazar el servidor a `127.0.0.1` y desactivar telemetría de uso.
 - **Motivo:** ofrecer una demo sencilla sin crear un proveedor remoto ni exponer la colección en la red local.
+
+## D-012 — Evaluación de recuperación
+
+- **Estado:** aceptada como comprobación inicial.
+- **Decisión:** conservar ocho preguntas ficticias en JSONL, incluidas preguntas con encabezado esperado y una pregunta fuera de tema. El script crea una base SQLite temporal y mide Recall@4 y exactitud de abstención sin invocar el modelo de chat.
+- **Límite:** el conjunto pequeño sirve para detectar regresiones evidentes; no demuestra la calidad con notas reales ni calibra estadísticamente el umbral.

@@ -1,0 +1,8 @@
+{"question":"¿Qué declara una interfaz?","expected_headings":["Interfaces"]}
+{"question":"¿Qué puede compartir una clase abstracta?","expected_headings":["Clases abstractas"]}
+{"question":"¿Qué se muestra en el ejemplo breve de Java?","expected_headings":["Ejemplo breve"]}
+{"question":"¿Por qué las pruebas unitarias no necesitan iniciar Ollama?","expected_headings":["Pruebas unitarias"]}
+{"question":"¿Para qué sirve un proveedor simulado?","expected_headings":["Dobles de prueba"]}
+{"question":"¿Qué excluye el archivo gitignore?","expected_headings":["Ignorar datos locales"]}
+{"question":"¿Para qué se usa una rama?","expected_headings":["Ramas"]}
+{"question":"¿Quién descubrió Marte?","expected_headings":[],"expect_abstention":true}
