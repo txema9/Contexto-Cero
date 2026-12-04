@@ -14,7 +14,8 @@ El equipo y Ollama se comprobaron el 2026-12-02: Windows, Python 3.12.10, Ollama
 4. **Completado:** índice SQLite y recuperación por similitud coseno. Incluye reemplazo atómico, invalidación al cambiar configuración y ranking con umbral; 14 pruebas aprobadas en total. El diseño parte del prototipo local preservado y se verificó otra vez en `main`.
 5. **Completado en el proveedor:** adaptador local Ollama para embeddings y chat, con errores normalizados y host limitado a loopback. 20 pruebas pasan; la prueba real devolvió embeddings de 1024 dimensiones y una respuesta en español citando `[S1]`. El proveedor parte del prototipo local preservado y volvió a verificarse en esta rama.
 6. **Completado:** servicio con indexación incremental por SHA-256, búsqueda semántica, fuentes y abstención. 26 pruebas pasan. La prueba local con la demo indexó un documento en tres fragmentos; respondió una pregunta pertinente con fuentes y se abstuvo ante una pregunta fuera de la colección.
-7. **Siguiente:** interfaz local, documentación final y evaluación más amplia de la demo.
+7. **Completado:** interfaz Streamlit para configurar colección/modelos, actualizar índice y consultar fuentes. El servidor escucha en loopback y la telemetría está desactivada. AppTest ejecuta la pantalla sin iniciar Ollama; 27 pruebas pasan en total.
+8. **Siguiente:** manual técnico y guía de estudio definitivos, evaluación ampliada y verificación desde un entorno limpio.
 
 Cada hito se añadirá y verificará antes de registrarlo en un commit. No se inventarán fechas ni se dividirá trabajo retrospectivamente.
 

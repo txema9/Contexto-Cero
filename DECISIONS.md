@@ -62,3 +62,9 @@
 - **Decisión:** calcular SHA-256 por documento para evitar embeddings repetidos; precomputar embeddings antes de invalidar el índice si cambia la configuración; preservar documentos que no se puedan leer.
 - **Recuperación:** si ningún resultado supera el umbral inicial, no llamar al modelo de chat y devolver una abstención.
 - **Motivo:** reducir trabajo repetido y evitar generar respuestas sin evidencia recuperada.
+
+## D-011 — Interfaz local
+
+- **Estado:** aceptada.
+- **Decisión:** usar `streamlit==1.68.0`, enlazar el servidor a `127.0.0.1` y desactivar telemetría de uso.
+- **Motivo:** ofrecer una demo sencilla sin crear un proveedor remoto ni exponer la colección en la red local.
