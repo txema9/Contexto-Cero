@@ -28,6 +28,8 @@ ollama pull qwen3-embedding:0.6b
 
 Streamlit abre la interfaz en `http://127.0.0.1:8501`. En la barra lateral se puede indicar una carpeta Markdown y una ruta SQLite; ambas admiten rutas relativas a la raíz del proyecto o absolutas.
 
+Pulsa **Comprobar Ollama y modelos** para verificar que el servidor local responde y que los tags configurados están instalados. La comprobación no carga los modelos ni indexa documentos. Si falta alguno, la interfaz muestra el comando `ollama pull` correspondiente para ejecutarlo en terminal.
+
 Para actualizar el índice, pulsa **Actualizar índice**. Los archivos que no han cambiado no vuelven a generar embeddings. El índice predeterminado se guarda en `data/index.sqlite3` y no se sube a GitHub.
 
 Las pruebas usan proveedores simulados, por lo que no requieren tener Ollama en ejecución:

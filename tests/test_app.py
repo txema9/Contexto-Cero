@@ -13,5 +13,6 @@ def test_app_renders_without_starting_ollama(tmp_path: Path) -> None:
     assert app.title[0].value == "Contexto Cero"
     assert "Fragmentos indexados: 0" in [caption.value for caption in app.caption]
     buttons = {button.label: button for button in app.button}
+    assert "Comprobar Ollama y modelos" in buttons
     assert "Actualizar índice" in buttons
     assert buttons["Consultar"].disabled

@@ -29,6 +29,8 @@ ollama pull qwen3.5:4b-q4_K_M
 
 La interfaz escucha en `http://127.0.0.1:8501`; Ollama se configura en `http://127.0.0.1:11434`. El archivo `.streamlit/config.toml` desactiva telemetría y fija la dirección local. La carpeta de notas y la base SQLite se pueden configurar desde la barra lateral. La ruta predeterminada del índice es `data/index.sqlite3`.
 
+El botón **Comprobar Ollama y modelos** consulta la lista local de tags instalados. No descarga ni carga modelos y no lee la colección. Si falta un tag, muestra el comando `ollama pull` con el nombre exacto.
+
 ## Comprobaciones
 
 Las pruebas normales usan proveedores simulados:

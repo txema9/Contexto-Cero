@@ -82,6 +82,22 @@ class OllamaProvider:
             raise ModelProviderError("Ollama devolvió embeddings inconsistentes o no finitos.")
         return vectors
 
+    def list_models(self) -> tuple[str, ...]:
+        """Devuelve los tags instalados sin cargar los modelos en memoria."""
+
+        try:
+            response = self._client.list()
+        except (httpx.ConnectError, httpx.TimeoutException) as error:
+            raise OllamaUnavailableError("No se pudo conectar con Ollama en local.") from error
+        except ResponseError as error:
+            raise ModelProviderError("Ollama devolvió un error al consultar sus modelos.") from error
+
+        try:
+            models = tuple(model.model for model in response.models if model.model)
+        except (AttributeError, TypeError) as error:
+            raise ModelProviderError("Ollama devolvió una lista de modelos con formato inesperado.") from error
+        return models
+
     def answer(self, question: str, sources: Sequence[SearchResult]) -> str:
         source_payload = [
             {

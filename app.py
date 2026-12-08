@@ -96,7 +96,33 @@ def main() -> None:
             options=(2048, 4096, 6144, 8192),
             value=4096,
         )
+        check_ollama = st.button("Comprobar Ollama y modelos", use_container_width=True)
         update_index = st.button("Actualizar índice", type="primary", use_container_width=True)
+
+    if check_ollama:
+        required_models = {chat_model.strip(), embedding_model.strip()}
+        if "" in required_models:
+            st.warning("Indica los dos tags de modelo antes de comprobar Ollama.")
+        else:
+            try:
+                with st.spinner("Comprobando Ollama local…"):
+                    installed_models = set(
+                        _provider(chat_model, embedding_model, context_length).list_models()
+                    )
+                missing_models = sorted(required_models - installed_models)
+                if missing_models:
+                    missing_list = ", ".join(f"`{model}`" for model in missing_models)
+                    pull_commands = ", ".join(
+                        f"`ollama pull {model}`" for model in missing_models
+                    )
+                    st.warning(
+                        f"Ollama responde, pero faltan modelos: {missing_list}. "
+                        f"Instálalos con: {pull_commands}."
+                    )
+                else:
+                    st.success("Ollama responde y los modelos configurados están instalados.")
+            except ModelProviderError as error:
+                st.error(str(error))
 
     try:
         service = _build_service(

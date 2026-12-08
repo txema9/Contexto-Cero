@@ -74,3 +74,9 @@
 - **Estado:** aceptada como comprobación inicial.
 - **Decisión:** conservar ocho preguntas ficticias en JSONL, incluidas preguntas con encabezado esperado y una pregunta fuera de tema. El script crea una base SQLite temporal y mide Recall@4 y exactitud de abstención sin invocar el modelo de chat.
 - **Límite:** el conjunto pequeño sirve para detectar regresiones evidentes; no demuestra la calidad con notas reales ni calibra estadísticamente el umbral.
+
+## D-013 — Comprobación de Ollama
+
+- **Estado:** aceptada.
+- **Decisión:** ofrecer una acción explícita en la interfaz para consultar los modelos instalados en Ollama y compararlos con los tags configurados.
+- **Motivo:** descubrir errores de instalación antes de indexar. La comprobación no inicia inferencia, no descarga modelos y solo contacta con el Ollama local.

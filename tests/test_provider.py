@@ -20,7 +20,9 @@ class FakeClient:
         self.chat_calls: list[dict[str, object]] = []
         self.embed_error: Exception | None = None
         self.chat_error: Exception | None = None
+        self.list_error: Exception | None = None
         self.embedding_response: object = None
+        self.models_response: object = SimpleNamespace(models=[])
 
     def embed(self, *, model: str, input: list[str]) -> object:
         self.embed_calls.append((model, input))
@@ -35,6 +37,33 @@ class FakeClient:
         if self.chat_error:
             raise self.chat_error
         return SimpleNamespace(message=SimpleNamespace(content="Respuesta [S1]"))
+
+    def list(self) -> object:
+        if self.list_error:
+            raise self.list_error
+        return self.models_response
+
+
+def test_lists_installed_model_tags() -> None:
+    client = FakeClient()
+    client.models_response = SimpleNamespace(
+        models=[SimpleNamespace(model="chat:latest"), SimpleNamespace(model="embed:latest")]
+    )
+
+    assert OllamaProvider(client=client).list_models() == ("chat:latest", "embed:latest")  # type: ignore[arg-type]
+
+
+def test_list_models_normalizes_connection_and_malformed_response() -> None:
+    client = FakeClient()
+    client.list_error = httpx.ConnectError("connection refused")
+    provider = OllamaProvider(client=client)  # type: ignore[arg-type]
+    with pytest.raises(OllamaUnavailableError, match="Ollama en local"):
+        provider.list_models()
+
+    client.list_error = None
+    client.models_response = object()
+    with pytest.raises(ModelProviderError, match="formato inesperado"):
+        provider.list_models()
 
 
 def test_provider_converts_embedding_values_to_float_tuples() -> None:
