@@ -45,6 +45,22 @@ La evaluación de recuperación construye un índice temporal, consulta solo emb
 
 Usa Ollama y la colección ficticia `examples/demo-notes`; calcula Recall@4 para preguntas con encabezado esperado y exactitud de abstención para una pregunta fuera de tema. Los resultados se imprimen en terminal, no se escriben en un archivo.
 
+## Persistencia y errores
+
+SQLite contiene tres tablas:
+
+| Tabla | Contenido |
+| --- | --- |
+| `documents` | Ruta relativa y hash SHA-256 de cada documento indexado |
+| `chunks` | Identificador, ruta, encabezado, línea aproximada, texto y embedding JSON; la clave foránea elimina los fragmentos al borrar su documento |
+| `index_metadata` | Configuración del embedding para evitar mezclar vectores generados con modelos o parámetros distintos |
+
+El índice es regenerable. Si se borra `data/index.sqlite3`, vuelve a pulsar **Actualizar índice**. Un error de lectura de un archivo se presenta junto a su ruta y no impide leer los demás. Errores de Ollama se traducen a mensajes para conexión, modelo ausente u operación fallida. Antes de responder, la interfaz distingue un índice vacío de un error al consultar; al no haber fuentes sobre el umbral, el servicio devuelve una abstención sin llamar al chat.
+
+## Mantenimiento y ampliación
+
+Para cambiar formatos de entrada, el lector y sus exclusiones deben extenderse primero; las pruebas han de usar archivos ficticios. Para cambiar fragmentación o recuperación, modifica los parámetros en `ContextoCeroService`, amplía el conjunto de preguntas y vuelve a ejecutar tanto la suite como la evaluación local. Para cambiar proveedor, conserva `embed()` y `answer()` como frontera para que el servicio no dependa de detalles de Ollama. Evita registrar texto, vectores o rutas sensibles en logs. Si cambia el esquema SQLite, añade una migración versionada antes de romper índices existentes.
+
 ## Privacidad, seguridad y límites
 
 - No se configura ningún proveedor remoto; el proveedor rechaza hosts que no sean loopback.
