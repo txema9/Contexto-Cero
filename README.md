@@ -57,4 +57,3 @@ Este proyecto se está preparando con asistencia de IA. La implementación se in
 - [Decisiones](DECISIONS.md)
 - [Seguimiento del desarrollo](DEVELOPMENT.md)
 - [Manual técnico](docs/TECHNICAL_MANUAL.md)
-- [Guía de estudio](docs/STUDY_GUIDE.md)
