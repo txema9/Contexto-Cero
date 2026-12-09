@@ -5,4 +5,24 @@
 {"question":"¿Para qué sirve un proveedor simulado?","expected_headings":["Dobles de prueba"]}
 {"question":"¿Qué excluye el archivo gitignore?","expected_headings":["Ignorar datos locales"]}
 {"question":"¿Para qué se usa una rama?","expected_headings":["Ramas"]}
+{"question":"¿Qué operaciones describe una interfaz?","expected_headings":["Interfaces"]}
+{"question":"¿Puede una misma clase implementar varias interfaces?","expected_headings":["Interfaces"]}
+{"question":"¿Quién completa las operaciones abstractas?","expected_headings":["Clases abstractas"]}
+{"question":"¿Qué estado puede guardar una clase abstracta?","expected_headings":["Clases abstractas"]}
+{"question":"¿Qué diferencia ilustran Volador y Ave en el código?","expected_headings":["Ejemplo breve"]}
+{"question":"¿Qué debería representar un commit?","expected_headings":["Commits"]}
+{"question":"¿Qué permite desarrollar cambios sin alterar la línea principal?","expected_headings":["Ramas"]}
+{"question":"¿Qué archivos conviene excluir antes de publicar el repositorio?","expected_headings":["Ignorar datos locales"]}
+{"question":"¿Cuál es el nombre convencional del repositorio remoto?","expected_headings":["Remotos"]}
+{"question":"¿Qué devuelve el proveedor fake durante una prueba?","expected_headings":["Dobles de prueba"]}
+{"question":"¿Qué comprueba una evaluación de recuperación?","expected_headings":["Evaluación de recuperación"]}
 {"question":"¿Quién descubrió Marte?","expected_headings":[],"expect_abstention":true}
+{"question":"¿Cuál es la capital de Perú?","expected_headings":[],"expect_abstention":true}
+{"question":"¿Quién escribió Cien años de soledad?","expected_headings":[],"expect_abstention":true}
+{"question":"¿Qué puerto usa PostgreSQL por defecto?","expected_headings":[],"expect_abstention":true}
+{"question":"¿Cómo se prepara una tortilla de patatas?","expected_headings":[],"expect_abstention":true}
+{"question":"¿Cuánto dura el préstamo habitual de un libro?","expected_headings":["Préstamos"]}
+{"question":"¿Durante cuánto tiempo se aparta una reserva lista para recoger?","expected_headings":["Reservas"]}
+{"question":"¿Qué ejemplares no se pueden reservar?","expected_headings":["Reservas"]}
+{"question":"¿Cuánto tiempo se conservan los datos históricos de circulación?","expected_headings":["Privacidad"]}
+{"question":"¿Cuánto cuesta renovar un pasaporte?","expected_headings":[],"expect_abstention":true}

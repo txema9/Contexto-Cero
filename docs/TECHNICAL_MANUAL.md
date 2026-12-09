@@ -10,12 +10,12 @@ La aplicación es un RAG local para una colección elegida de Markdown. `app.py`
 2. El servicio calcula SHA-256 del contenido y omite documentos sin cambios cuando la configuración de embeddings sigue igual.
 3. Los documentos nuevos o modificados se fragmentan con un máximo inicial de 900 caracteres y 120 de solapamiento. El encabezado se añade al texto usado para generar el embedding.
 4. Ollama crea los embeddings localmente. SQLite guarda texto, metadatos de fuente y vectores serializados como JSON. Los vectores no se registran en logs.
-5. Para una pregunta, se crea su embedding, se comparan los fragmentos por coseno y se conservan hasta cuatro con puntuación mínima inicial de 0,25.
+5. Para una pregunta, se crea su embedding, se comparan los fragmentos por coseno y se conservan hasta cuatro con puntuación mínima provisional de 0,45.
 6. Si no queda ninguna fuente, se devuelve una abstención y no se llama al modelo de generación. Si hay fuentes, el chat local recibe la pregunta y esos fragmentos; la UI presenta la respuesta separada de las fuentes.
 
 Cada fuente muestra también su puntuación de similitud coseno con dos decimales. Se presenta como dato de ordenación, no como una confianza calibrada ni como probabilidad de veracidad.
 
-Los valores de fragmentación y recuperación son parámetros iniciales. La evaluación incluida es pequeña y ficticia, así que no representa la calidad en apuntes reales.
+El umbral 0,45 es un valor provisional: en la demo ampliada conservó Recall@4 de 22/22 y se abstuvo en 6/6 preguntas fuera de tema. Los tamaños 600, 900 y 1200 generaron 18, 18 y 15 fragmentos; las métricas de recuperación fueron iguales. La evaluación usa cuatro documentos ficticios, por lo que estos resultados no representan la calidad en apuntes reales ni bastan para declarar un tamaño óptimo.
 
 ## Configuración y ejecución (Windows)
 
@@ -47,7 +47,7 @@ La evaluación de recuperación construye un índice temporal, consulta solo emb
 .\.venv\Scripts\python.exe scripts\evaluate_retrieval.py
 ```
 
-Usa Ollama y la colección ficticia `examples/demo-notes`; calcula Recall@4 para preguntas con encabezado esperado y exactitud de abstención para una pregunta fuera de tema. Los resultados se imprimen en terminal, no se escriben en un archivo.
+Usa Ollama y la colección ficticia `examples/demo-notes`; compara tres tamaños de fragmento y cinco umbrales con 22 preguntas pertinentes y seis fuera de tema. Mide Recall@4 y exactitud de abstención. Los resultados se imprimen en terminal, no se escriben en un archivo.
 
 ## Persistencia y errores
 

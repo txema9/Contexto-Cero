@@ -42,7 +42,7 @@ class ContextoCeroService:
         chunk_size: int = 900,
         overlap: int = 120,
         top_k: int = 4,
-        minimum_score: float = 0.25,
+        minimum_score: float = 0.45,
     ) -> None:
         if chunk_size < 1:
             raise ValueError("chunk_size debe ser mayor que cero")

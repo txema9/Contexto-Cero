@@ -19,7 +19,7 @@ def search_similar(
     query_vector: tuple[float, ...],
     *,
     limit: int = 4,
-    minimum_score: float = 0.25,
+    minimum_score: float = 0.45,
 ) -> tuple[SearchResult, ...]:
     if limit < 1:
         raise ValueError("limit debe ser mayor que cero")

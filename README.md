@@ -46,7 +46,7 @@ Para medir la recuperación semántica con las preguntas de evaluación ficticia
 .\.venv\Scripts\python.exe scripts\evaluate_retrieval.py
 ```
 
-La evaluación utiliza los modelos locales y no llama al modelo de chat. Informa `Recall@4` sobre preguntas con secciones esperadas y la exactitud de abstención para preguntas fuera de tema.
+La evaluación utiliza los modelos locales y no llama al modelo de chat. Compara tamaños de fragmento de 600, 900 y 1200 caracteres, y umbrales de 0,15 a 0,55; informa `Recall@4` para preguntas con sección esperada y exactitud de abstención para preguntas fuera de tema.
 
 ## Privacidad y asistencia
 

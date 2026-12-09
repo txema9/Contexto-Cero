@@ -79,6 +79,17 @@ def test_similarity_orders_hits_and_applies_threshold_and_limit(tmp_path: Path) 
     assert search_similar(index, (1.0, 0.0), minimum_score=0.9)[0].chunk.text == "igual"
 
 
+def test_default_threshold_rejects_a_moderately_similar_chunk(tmp_path: Path) -> None:
+    index = SQLiteVectorIndex(tmp_path / "index.sqlite3")
+    index.replace_document(
+        "notes.md",
+        "hash",
+        [embedded("notes.md", "coincidencia moderada", (0.4, math.sqrt(0.84)))],
+    )
+
+    assert search_similar(index, (1.0, 0.0)) == ()
+
+
 def test_cosine_similarity_handles_zero_vectors_and_bad_inputs() -> None:
     assert cosine_similarity((0.0, 0.0), (1.0, 2.0)) == 0.0
     with pytest.raises(ValueError, match="misma dimensión"):

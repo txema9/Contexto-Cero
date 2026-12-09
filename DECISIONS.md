@@ -47,7 +47,8 @@
 - **Estado:** aceptada para colecciones personales pequeñas.
 - **Decisión:** guardar documentos, chunks, vectores JSON y configuración en SQLite; calcular la similitud coseno en Python.
 - **Motivo:** no requiere una base vectorial adicional y permite reemplazar un documento en una transacción.
-- **Parámetros iniciales:** devolver hasta cuatro resultados con puntuación coseno mínima de 0.25. Se calibrarán con preguntas de evaluación antes de considerarlos definitivos.
+- **Parámetros actuales:** devolver hasta cuatro resultados con puntuación coseno mínima de 0.45. Se eligió provisionalmente tras comparar cinco umbrales en la demo; aún debe medirse con colecciones reales antes de considerarlo definitivo.
+- **Fragmentación:** se mantiene el valor de 900 caracteres y 120 de solapamiento. La matriz probó 600, 900 y 1200 caracteres: 600 y 900 produjeron 18 fragmentos, 1200 produjo 15, con las mismas métricas en el conjunto ficticio. No hay evidencia suficiente para cambiar el tamaño actual.
 
 ## D-009 — Cliente de Ollama
 
@@ -72,8 +73,9 @@
 ## D-012 — Evaluación de recuperación
 
 - **Estado:** aceptada como comprobación inicial.
-- **Decisión:** conservar ocho preguntas ficticias en JSONL, incluidas preguntas con encabezado esperado y una pregunta fuera de tema. El script crea una base SQLite temporal y mide Recall@4 y exactitud de abstención sin invocar el modelo de chat.
-- **Límite:** el conjunto pequeño sirve para detectar regresiones evidentes; no demuestra la calidad con notas reales ni calibra estadísticamente el umbral.
+- **Decisión:** conservar 28 preguntas ficticias en JSONL: 22 con sección esperada y seis fuera de tema. El script crea índices SQLite temporales y compara tres tamaños de fragmento y cinco umbrales; mide Recall@4 y exactitud de abstención sin invocar el modelo de chat.
+- **Resultado observado:** umbral 0.45 dio Recall@4 de 22/22 y abstención de 6/6; 0.25 dio 22/22 y 2/6; 0.55 dio 19/22 y 6/6.
+- **Límite:** el corpus contiene cuatro notas ficticias. Los resultados ayudan a elegir un valor provisional, pero no demuestran calidad en apuntes personales ni calibran estadísticamente el umbral.
 
 ## D-013 — Comprobación de Ollama
 
