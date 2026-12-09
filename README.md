@@ -54,6 +54,10 @@ El diseño previsto mantiene documentos e índice en el equipo y llama solo a Ol
 
 Este proyecto se está preparando con asistencia de IA. La implementación se incorporará en hitos y el propietario revisará el código y practicará su explicación antes de presentarlo.
 
+## Licencia
+
+El código de este proyecto se distribuye bajo la licencia [MIT](LICENSE). Las dependencias y los modelos de Ollama tienen licencias propias.
+
 ## Documentos
 
 - [Brief original](Contexto_Cero_Python_IA.md)

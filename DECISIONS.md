@@ -27,8 +27,10 @@
 
 ## D-005 — Licencia del código
 
-- **Estado:** pendiente.
-- **Decisión:** no asignar una licencia hasta que el propietario decida cómo permitir la reutilización del proyecto.
+- **Estado:** aceptada.
+- **Decisión:** publicar el código del proyecto bajo la licencia MIT.
+- **Motivo:** es un portfolio público cuyo propietario permite reutilizar, modificar y distribuir el código si se conservan el aviso de copyright y la licencia. Se usa el identificador público `txema9` en el aviso para no publicar el nombre legal.
+- **Límite:** las licencias de dependencias y modelos son independientes; esta licencia no las reemplaza.
 
 ## D-006 — Lectura de Markdown
 
