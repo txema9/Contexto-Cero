@@ -32,6 +32,8 @@ Pulsa **Comprobar Ollama y modelos** para verificar que el servidor local respon
 
 Para actualizar el índice, pulsa **Actualizar índice**. Los archivos que no han cambiado no vuelven a generar embeddings. El índice predeterminado se guarda en `data/index.sqlite3` y no se sube a GitHub.
 
+Al abrir una fuente, la interfaz indica la similitud coseno usada para ordenarla. Es una puntuación comparativa, no una probabilidad de que la respuesta sea correcta.
+
 Las pruebas usan proveedores simulados, por lo que no requieren tener Ollama en ejecución:
 
 ```powershell

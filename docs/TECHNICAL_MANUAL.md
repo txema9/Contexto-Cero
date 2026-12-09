@@ -13,6 +13,8 @@ La aplicación es un RAG local para una colección elegida de Markdown. `app.py`
 5. Para una pregunta, se crea su embedding, se comparan los fragmentos por coseno y se conservan hasta cuatro con puntuación mínima inicial de 0,25.
 6. Si no queda ninguna fuente, se devuelve una abstención y no se llama al modelo de generación. Si hay fuentes, el chat local recibe la pregunta y esos fragmentos; la UI presenta la respuesta separada de las fuentes.
 
+Cada fuente muestra también su puntuación de similitud coseno con dos decimales. Se presenta como dato de ordenación, no como una confianza calibrada ni como probabilidad de veracidad.
+
 Los valores de fragmentación y recuperación son parámetros iniciales. La evaluación incluida es pequeña y ficticia, así que no representa la calidad en apuntes reales.
 
 ## Configuración y ejecución (Windows)

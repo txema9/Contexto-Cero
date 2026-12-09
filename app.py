@@ -14,6 +14,7 @@ from contexto_cero.provider import (
     ModelProviderError,
     OllamaProvider,
 )
+from contexto_cero.retrieval import SearchResult
 from contexto_cero.service import AnswerResult, ContextoCeroService
 
 PROJECT_ROOT = Path(__file__).resolve().parent
@@ -62,15 +63,22 @@ def _show_answer(result: AnswerResult) -> None:
 
     if result.sources:
         st.subheader("Fuentes recuperadas")
+        st.caption(
+            "La similitud coseno ayuda a ordenar los fragmentos; no es una probabilidad de acierto."
+        )
         for position, source in enumerate(result.sources, start=1):
-            section = f" · {source.chunk.heading}" if source.chunk.heading else ""
-            label = (
-                f"[S{position}] {source.chunk.relative_path}{section} "
-                f"· línea {source.chunk.start_line}"
-            )
+            label = _source_label(position, source)
             with st.expander(label):
                 # st.text muestra el fragmento como texto y no interpreta HTML del documento.
                 st.text(source.chunk.text)
+
+
+def _source_label(position: int, source: SearchResult) -> str:
+    section = f" · {source.chunk.heading}" if source.chunk.heading else ""
+    return (
+        f"[S{position}] {source.chunk.relative_path}{section} "
+        f"· línea {source.chunk.start_line} · similitud coseno {source.score:.2f}"
+    )
 
 
 def main() -> None:

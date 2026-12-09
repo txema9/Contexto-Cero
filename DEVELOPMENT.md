@@ -18,6 +18,7 @@ El equipo y Ollama se comprobaron el 2026-12-02: Windows, Python 3.12.10, Ollama
 8. **Completado:** manual técnico, evaluación de recuperación e instalación limpia. La demo indexó 3 documentos y 11 fragmentos; Recall@4 fue 7/7 (100 %) y la abstención fuera de tema 1/1 (100 %). Son solo ocho preguntas sobre datos ficticios, no una calibración general del umbral. La instalación editable en un venv temporal pasó las 27 pruebas y `pip check`; compilación del código también correcta.
 9. **Completado:** revisión del manual técnico contra el brief, incluido el esquema SQLite, el manejo de errores y las pautas de mantenimiento.
 10. **Completado:** botón para comprobar que Ollama responde y que ambos modelos configurados están instalados, antes de indexar. Usa la lista local de tags sin cargar ni descargar modelos; la suite quedó en 29 pruebas aprobadas.
+11. **Completado:** mostrar la similitud coseno de cada fuente recuperada como señal comparativa y explicar su límite en la interfaz. 30 pruebas pasan.
 
 Cada hito se añadirá y verificará antes de registrarlo en un commit. No se inventarán fechas ni se dividirá trabajo retrospectivamente.
 

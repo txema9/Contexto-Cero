@@ -80,3 +80,9 @@
 - **Estado:** aceptada.
 - **Decisión:** ofrecer una acción explícita en la interfaz para consultar los modelos instalados en Ollama y compararlos con los tags configurados.
 - **Motivo:** descubrir errores de instalación antes de indexar. La comprobación no inicia inferencia, no descarga modelos y solo contacta con el Ollama local.
+
+## D-014 — Mostrar similitud de fuentes
+
+- **Estado:** aceptada.
+- **Decisión:** mostrar junto a cada fuente su puntuación coseno con dos decimales y explicar en la UI que solo sirve para ordenar resultados.
+- **Motivo:** hacer visible por qué un fragmento aparece antes que otro sin presentar la puntuación como una probabilidad de acierto.
