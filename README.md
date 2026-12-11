@@ -1,10 +1,16 @@
 # Contexto Cero
 
-Proyecto Python para consultar una colección personal de apuntes Markdown con recuperación semántica y modelos locales. El alcance y las decisiones están en [la especificación](SPEC.md) y [el registro de decisiones](DECISIONS.md).
+Aplicación local para consultar apuntes Markdown en lenguaje natural con Ollama y revisar los fragmentos originales que utiliza para responder.
 
-## Estado
+## Por qué lo construí
 
-Contexto Cero lee Markdown, conserva encabezados y líneas de origen, crea un índice SQLite incremental, recupera fragmentos por similitud coseno y usa Ollama local para embeddings y chat. La interfaz permite configurar la colección y los modelos, actualizar el índice y revisar las fuentes; el servicio se abstiene cuando no hay evidencia suficiente.
+Durante DAM y en mis proyectos personales fui acumulando apuntes y documentación técnica en Markdown. A veces sabía que ya había escrito sobre algo, pero para encontrar la respuesta tenía que localizar el archivo y releerlo. Quería probar si podía hacer una pregunta con mis propias palabras y recibir una respuesta que me llevara al fragmento original, usando modelos que se ejecutaran en mi equipo.
+
+## Qué hace hoy
+
+Desde la interfaz de Streamlit puedes elegir una carpeta de apuntes, actualizar el índice y hacer una pregunta. La aplicación busca por significado, usa Ollama para responder a partir de los fragmentos recuperados y permite abrir cada fuente para ver el texto, el archivo, el encabezado y la línea de inicio aproximada. Si ningún fragmento supera el umbral de similitud, avisa de que no ha encontrado información suficiente y no llama al modelo de respuesta.
+
+El índice se guarda en SQLite y se actualiza de forma incremental: con la misma configuración, no se vuelven a generar los embeddings de los archivos que no han cambiado. Ollama ejecuta en local tanto el modelo de embeddings como el de respuesta; la búsqueda ordena los fragmentos por similitud coseno.
 
 ## Entorno previsto
 
@@ -50,13 +56,21 @@ La evaluación utiliza los modelos locales y no llama al modelo de chat. Compara
 
 ## Privacidad y asistencia
 
-El diseño previsto mantiene documentos e índice en el equipo y llama solo a Ollama local. La respuesta del modelo requerirá revisión de sus fuentes.
+Con Ollama ejecutándose en el mismo equipo, los documentos y el índice permanecen en local. Las fuentes permiten contrastar la respuesta del modelo, pero no garantizan que sea correcta.
 
-Este proyecto se está preparando con asistencia de IA. La implementación se incorporará en hitos y el propietario revisará el código y practicará su explicación antes de presentarlo.
+El proyecto se ha desarrollado con asistencia de IA.
+
+## Desarrollo guiado por especificaciones (SDD)
+
+Antes de implementar el flujo definí en la [especificación](SPEC.md) qué archivos debía admitir, qué debía mostrar cada fuente y cuándo debía abstenerse la aplicación. El [registro de decisiones](DECISIONS.md) recoge por qué elegí Ollama y SQLite y cómo ajusté el umbral de recuperación. El [seguimiento del desarrollo](DEVELOPMENT.md) organiza la implementación por hitos y registra sus comprobaciones. Las pruebas con un proveedor simulado cubren, entre otros casos, la actualización incremental y la abstención; la evaluación con la colección ficticia mide la recuperación sin llamar al modelo de respuesta.
 
 ## Licencia
 
 El código de este proyecto se distribuye bajo la licencia [MIT](LICENSE). Las dependencias y los modelos de Ollama tienen licencias propias.
+
+## En el portafolio
+
+En Contexto Cero me centré en **consultar** documentos que ya tenía. En [PaperTrail](https://github.com/txema9/PaperTrail) pasé a lo que ocurre antes de poder consultarlos: cómo llega un documento, cómo se procesa y cómo queda constancia del resultado. Los dos proyectos funcionan por separado.
 
 ## Documentos
 
